@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+cms_hrrp_dw/target/
+cms_hrrp_dw/dbt_packages/
+cms_hrrp_dw/logs/
+profiles.yml
+.env

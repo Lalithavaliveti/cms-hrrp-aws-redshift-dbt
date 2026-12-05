@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_hospitals
+    columns:
+      - name: hospital_id
+        tests:
+          - unique
+          - not_null
+      - name: state_abbr
+        tests:
+          - not_null
+
+  - name: dim_measures
+    columns:
+      - name: measure_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_readmission_performance
+    columns:
+      - name: hospital_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_hospitals')
+              field: hospital_id
+      - name: measure_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_measures')
+              field: measure_id
+      - name: is_penalized_hospital
+        tests:
+          - accepted_values:
+              values: [0, 1]

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw_cms
+    database: dev
+    schema: raw_data
+    tables:
+      - name: cms_hrrp
